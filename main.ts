@@ -3,7 +3,7 @@ import * as path from "node:path";
 const inputDir = "/input";
 const outputDir = "/output";
 fs.mkdirSync(outputDir, { recursive: true });
-const files = fs.readdirSync(inputDir).filter((f) => f.endsWith(".in"));
+const files = fs.readdirSync(inputDir).filter((f) => f.endsWith(".in")).sort();
 for (const file of files) {
   const id = file.slice(0, -3);
   const data = fs.readFileSync(path.join(inputDir, file));
